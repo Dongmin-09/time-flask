@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Flask 안내 (Windows)</title>
-<meta name="description" content="의욕이 아니라 규칙으로 일하고 쉬는 앱이에요.">
+<meta name="description" content="의욕이 아니라 규칙으로 일하고 쉬는 앱입니다.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Time Flask">
-<meta property="og:description" content="의욕이 아니라 규칙으로 일하고 쉬는 앱이에요. Windows용 베타 테스트 중.">
+<meta property="og:description" content="의욕이 아니라 규칙으로 일하고 쉬는 앱입니다. Windows용 베타 테스트 중.">
 <meta property="og:url" content="https://dongmin-09.github.io/time-flask/">
 <style>
 :root{color-scheme:light;--ink:#1E3038;--sky:#3D9FDC;--pale:#E3F1FA;--line:#D3DEE4;--soft:#4C6069;--work:#34C759;--rest:#0088FF;--idle:#8A8A8A;--card:#F9F9F9}
@@ -37,8 +37,6 @@ header .beta{font-size:16px;font-weight:700}
 button{font:inherit;color:inherit;background:none;border:0;border-radius:99px;cursor:pointer}
 .mode button{min-height:40px;padding:4px 24px;font-weight:700}
 .mode button[aria-pressed=true]{background:var(--ink);color:#fff}
-.where{margin-top:36px;border-top:3px solid var(--ink);padding-top:22px}
-.where p{max-width:none}.where ul{margin:0;padding-left:1.3em}.where li{margin:6px 0}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px!important}
 .mail button{border:1px solid #fff;padding:6px 16px;font-size:15px}
 footer :focus-visible,.dark :focus-visible{outline-color:#fff}
@@ -63,6 +61,11 @@ ol.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-co
 .bar{position:absolute;inset:auto 0 0;height:34px;background:#fff;border-top:1px solid var(--line)}
 .widget{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid #E1E2E3;border-radius:99px;padding:6px 14px 6px 8px;font-weight:700;font-size:17px;color:#000}
 .widget span{display:flex}.widget svg{width:28px}.pic .widget{position:absolute;right:24px;bottom:50px}.meet{min-height:172px;margin-bottom:18px;border:1px solid #45565e;border-radius:18px;display:grid;place-items:center}
+.hist{position:absolute;left:22px;top:22px;width:200px;height:142px;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template:24px 1fr/56px 1fr;font-size:11px;line-height:1.3;color:#000}
+.hist>b{grid-column:1/-1;padding:4px 10px;border-bottom:1px solid var(--line);font-weight:600}
+.hist ul{list-style:none;margin:0;padding:6px;background:#F3F5F6}.hist li{padding:3px 6px;border-radius:5px}.hist li:first-child{background:#DCE6EC}
+.hist>div{display:grid;place-items:center;align-content:center;gap:2px}.hist svg{width:58px;display:block}
+.more{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
 .files{width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.3}
 .files div{display:flex;align-items:center;gap:9px;padding:7px 0}
 .files i{width:22px;height:17px;border-radius:3px;background:#F2C14E;flex:none}
@@ -118,9 +121,9 @@ footer p{margin:0}
   <div>
     <span class="ver">Windows용 v0.1.0 베타</span>
     <h1>플라스크가 차면,<br>쉴 시간이에요</h1>
-    <p>일하는 동안 작은 플라스크가 차올라요. 90분이 되면 쉬라고 알려주고, 오래 쉬면 돌아올 때를 알려줘요.</p>
-    <p>의욕이 아니라 규칙으로 일하고 쉬는 앱이에요.</p>
-    <p class="beta">지금은 베타 테스트 중이라 초대받은 분만 써 볼 수 있어요.</p>
+    <p>일하는 동안 작은 플라스크가 차오릅니다. 90분이 되면 쉬라고 알려주고, 오래 쉬면 돌아올 때를 알려줍니다.</p>
+    <p>의욕이 아니라 규칙으로 일하고 쉬는 앱입니다.</p>
+    <p class="beta">지금은 베타 테스트 중이라 초대받은 분만 써 볼 수 있습니다.</p>
     <a class="go" href="#start">처음 켜는 법 보기</a>
   </div>
   <div class="try">
@@ -134,64 +137,58 @@ footer p{margin:0}
 </header>
 
 <section id="start">
-  <h2>세 가지만 하면 돼요</h2>
-  <p>첫날은 [작업 시작]과 [휴식]만 눌러 보세요. 나머지는 천천히 봐도 괜찮아요.</p>
+  <h2>시작하기, 세 단계</h2>
+  <p>직접 [작업 시작]과 [휴식]만 눌러 보세요.</p>
   <ol class="steps">
     <li>
       <div class="pic"><div class="files"><div><i></i>TimeFlask</div><div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>TimeFlask.exe</b></div></div></div>
-      <h3>압축을 풀고 켜요</h3>
-      <p>zip의 압축을 풀고, 나온 <b>TimeFlask</b> 폴더를 <b>C:\Users\내 이름</b> 안으로 옮겨요. 그다음 폴더 안의 <b>TimeFlask</b>를 두 번 눌러요.</p>
-      <p>파란 경고 창이 뜨면 <a href="#warn">여기</a>를 보세요.</p>
+      <h3>압축 풀고 실행</h3>
+      <p>zip에서 나온 <b>TimeFlask</b> 폴더를 <b>C:\Users\내 이름</b>에 두고, 안의 <b>TimeFlask</b>를 두 번 누르세요. Windows와 함께 켤지 물으면 <b>[켜기]</b>를 추천합니다.</p>
+      <p class="more"><a href="#where">압축 풀 위치</a><a href="#warn">파란 경고 창이 뜰 때</a></p>
     </li>
     <li>
-      <div class="pic"><div class="widget"><span data-f="work,35"></span>35</div><div class="bar"></div></div>
-      <h3>작은 플라스크를 눌러요</h3>
-      <p>화면 오른쪽 아래에 떠 있어요. 큰 창은 열리지 않아요. 끌어서 원하는 곳에 두면 그 자리를 기억해요.</p>
-      <p>처음 켤 때는 Windows를 켤 때 함께 켤지 묻는 창도 떠요. 매일 쓰려면 <b>[켜기]</b>를 누르세요.</p>
+      <div class="pic"><div class="hist"><b>기록</b><ul><li>일간</li><li>주간</li><li>월간</li><li>설정</li></ul><div><span data-d="0,0"></span>오늘 0분</div></div><div class="widget" style="padding:6px"><span data-f="idle,0"></span></div><div class="bar"></div></div>
+      <h3>기록 창과 작은 플라스크</h3>
+      <p>기록 창은 닫아도 괜찮습니다. <b>작은 플라스크</b>를 누르면 버튼이 나오고, 끌어서 옮길 수 있습니다.</p>
     </li>
     <li>
       <div class="pic"><div class="panel"><div class="top"><b>작업</b>10:00부터</div><div class="n">55<small style="font-size:14px;font-weight:400">분</small></div><span data-f="work,55"></span><div class="row"><span class="b p">휴식</span><span class="b">작업 종료</span></div></div></div>
-      <h3>일할 때, 쉴 때 눌러요</h3>
-      <p>일을 시작하면 <b>[작업 시작]</b>, 쉴 때 <b>[휴식]</b>, 하루가 끝나면 <b>[하루 종료]</b>를 눌러요.</p>
+      <h3>작업과 휴식 버튼</h3>
+      <p>일을 시작하면 <b>[작업 시작]</b>, 쉴 때 <b>[휴식]</b>, 하루가 끝나면 <b>[하루 종료]</b>를 누르세요.</p>
     </li>
   </ol>
-  <div class="where">
-    <h3>어디에 풀면 되나요?</h3>
-    <p>탐색기 주소창에 <kbd>%USERPROFILE%</kbd>를 넣고 <kbd>Enter</kbd>를 누르면 <b>C:\Users\내 이름</b>이 열려요. 아래 세 곳은 피하세요.</p>
-    <ul><li><b>zip 안</b>: 압축을 풀지 않고 바로 켜면 제대로 작동하지 않을 수 있어요.</li><li><b>다운로드 폴더</b>: 정리하다가 앱까지 지우기 쉬워요.</li><li><b>AppData\Local\TimeFlask</b>: 기록이 저장되는 폴더예요. 지우면 기록이 사라져요.</li></ul>
-  </div>
 </section>
 
 <section id="rules" class="pale">
-  <h2>시간은 앱이 챙겨요</h2>
-  <p>알림은 권하기만 해요. 닫으면 하던 일을 그대로 이어 가요.</p>
+  <h2>앱이 챙기는 시간</h2>
+  <p>알림은 권하기만 합니다. 닫으면 하던 일을 그대로 이어 갑니다.</p>
   <dl class="time">
-    <div><dt>90분</dt><dd data-f="work,90"></dd><dd><b>작업, 쉴 때를 알려요</b>계속하면 플라스크에 모서리가 하나씩 생기고, 140분에 한 번 더 알려요.</dd></div>
-    <div><dt>15분</dt><dd data-f="rest,15"></dd><dd><b>휴식, 충분히 쉬었어요</b>더 쉬어도 좋아요. 30분에 다시 시작할지 물어요.</dd></div>
-    <div><dt>60분</dt><dd data-f="idle,0"></dd><dd><b>휴식이 끝나고 대기로 바뀌어요</b>60분까지만 휴식으로 기록해요.</dd></div>
-    <div><dt>8시간</dt><dd data-d="1,0"></dd><dd><b>오늘 작업, 마무리를 권해요</b>[하루 종료]를 누르면 오늘 기록을 정산해요. 잊어도 자정이 지나면 앱이 정리해요.</dd></div>
+    <div><dt>90분</dt><dd data-f="work,90"></dd><dd><b>작업: 쉴 때 알림</b>계속하면 플라스크에 모서리가 하나씩 생기고, 140분에 한 번 더 알립니다.</dd></div>
+    <div><dt>15분</dt><dd data-f="rest,15"></dd><dd><b>휴식: 충분히 쉬었다는 알림</b>더 쉬어도 좋습니다. 30분에 다시 시작할지 묻습니다.</dd></div>
+    <div><dt>60분</dt><dd data-f="idle,0"></dd><dd><b>휴식: 끝나고 대기로 전환</b>60분까지만 휴식으로 기록합니다.</dd></div>
+    <div><dt>8시간</dt><dd data-d="1,0"></dd><dd><b>오늘 작업: 마무리 권유</b>[하루 종료]를 누르면 오늘 기록을 정산합니다. 잊어도 자정이 지나면 앱이 정리합니다.</dd></div>
   </dl>
-  <p class="note">90분, 15분, 8시간은 설정에서 바꿀 수 있어요.</p>
+  <p class="note">90분, 15분, 8시간은 설정에서 바꿀 수 있습니다.</p>
 </section>
 
 <section class="dark">
-  <h2>버튼을 잊어도 물어봐요</h2>
-  <p>알림은 10초 뒤 사라지지만, 5분 동안은 플라스크를 눌러 답할 수 있어요.</p>
+  <h2>버튼을 잊었을 때</h2>
+  <p>알림은 10초 뒤 사라지지만, 5분 동안은 플라스크를 눌러 답할 수 있습니다.</p>
   <div class="asks">
     <div>
       <div class="alert"><span data-f="idle,0"></span><strong>작업 중 14:10부터 12분 자리를 비웠어요</strong><p>작업은 14:10에 멈췄어요. 어떻게 기록할까요?</p><div class="row"><span class="b p">휴식으로</span><span class="b">작업이었음</span></div></div>
       <h3>자리를 비웠다 돌아왔을 때</h3>
-      <ul><li>작업 중 5분 넘게 입력이 없으면 물어요.</li><li>답하지 않으면 그 시간은 대기로 남아요.</li></ul>
+      <ul><li>작업 중 5분 넘게 입력이 없으면 묻습니다.</li><li>답하지 않으면 그 시간은 대기로 남습니다.</li></ul>
     </div>
     <div>
       <div class="alert"><span data-f="idle,0"></span><strong>작업 시작할까요?</strong><p>09:20부터 입력이 이어지고 있어요.</p><div class="row"><span class="b p">시작</span><span class="b">아니요</span></div></div>
       <h3>[작업 시작]을 잊었을 때</h3>
-      <ul><li>입력이 5분 이어지면 물어요.</li><li>[시작]을 누르면 입력을 시작한 때부터 기록해요.</li></ul>
+      <ul><li>입력이 5분 이어지면 묻습니다.</li><li>[시작]을 누르면 입력을 시작한 때부터 기록합니다.</li></ul>
     </div>
     <div>
       <div class="meet"><div class="widget"><span data-f="work,48"></span>48</div></div>
       <h3>말만 하는 회의일 때</h3>
-      <ul><li>카메라나 마이크를 쓰는 동안은 묻지 않고 작업을 이어 가요.</li><li>쓰이는지만 보고, 소리와 화면은 읽지 않아요.</li></ul>
+      <ul><li>카메라나 마이크를 쓰는 동안은 묻지 않고 작업을 이어 갑니다.</li><li>쓰이는지만 보고, 소리와 화면은 읽지 않습니다.</li></ul>
     </div>
   </div>
 </section>
@@ -199,10 +196,10 @@ footer p{margin:0}
 <section id="day">
   <div class="two">
     <div>
-      <h2>하루가 한눈에 보여요</h2>
-      <p>패널의 <b>[기록 보기]</b>를 누르면 오늘 언제 일하고 쉬었는지 볼 수 있어요. 한 줄이 한 시간이에요.</p>
-      <p>한 번에 오래 일할수록 초록에서 노랑, 빨강으로 바뀌어요. 하루 플라스크는 8시간이면 가득 차고, 넘기면 모서리가 생겨요.</p>
-      <p>주간과 월간으로도 볼 수 있어요.</p>
+      <h2>한눈에 보는 하루</h2>
+      <p>패널의 <b>[기록 보기]</b>를 누르면 오늘 언제 일하고 쉬었는지 볼 수 있습니다. 한 줄이 한 시간입니다.</p>
+      <p>한 번에 오래 일할수록 초록에서 노랑, 빨강으로 바뀝니다. 하루 플라스크는 8시간이면 가득 차고, 넘기면 모서리가 생깁니다.</p>
+      <p>주간과 월간으로도 볼 수 있습니다.</p>
     </div>
     <div>
       <div class="day">
@@ -216,27 +213,30 @@ footer p{margin:0}
 
 <section class="priv" style="background:var(--sky)">
   <div class="two">
-    <h2>기록은 내 PC에만 있어요</h2>
+    <h2>기록은 내 PC에만</h2>
     <ul>
-      <li>앱이 기록을 인터넷으로 보내지 않아요.</li>
-      <li>무엇을 입력했는지는 읽지 않아요. 마지막으로 입력한 때만 봐요.</li>
-      <li>기록 파일은 설정의 [기록 내보내기]로 직접 만들 때만 생겨요. 보낼지는 스스로 정해요.</li>
+      <li>앱이 기록을 인터넷으로 보내지 않습니다.</li>
+      <li>무엇을 입력했는지는 읽지 않습니다. 마지막으로 입력한 때만 봅니다.</li>
+      <li>기록 파일은 설정의 [기록 내보내기]로 직접 만들 때만 생깁니다. 보낼지는 스스로 정합니다.</li>
     </ul>
   </div>
 </section>
 
 <section id="help">
-  <h2>막히면 여기를 보세요</h2>
-  <details id="warn" open><summary>"Windows의 PC 보호" 창이 떠요</summary><div>
-    <p>개인이 만든 앱이라 서명이 없어서 뜰 수 있어요. 받은 파일이 맞는지 확인한 뒤 <b>추가 정보</b>를 누르고 <b>실행</b>을 누르세요.</p>
-    <p>실행 단추가 없고 바로 막힌다면 Windows 11의 '스마트 앱 컨트롤' 때문일 수 있어요. 이 앱만 허용할 수는 없고, 끄면 PC 전체의 보호가 약해져요. 끄기 전에 먼저 <a href="mailto:dongmin09.ku@gmail.com">dongmin09.ku@gmail.com</a>으로 연락해주세요.</p></div></details>
-  <details><summary>켰는데 아무것도 안 보여요</summary><div>
-    <p>화면 오른쪽 아래의 작은 플라스크를 찾아보세요. 없으면 작업 표시줄 오른쪽의 <b>^</b>를 눌러 플라스크 아이콘을 찾으세요. 그 아이콘을 오른쪽 클릭하면 위젯을 켤 수 있어요. 전체 화면 앱을 쓰는 동안은 숨어 있어요.</p></div></details>
-  <details><summary>위젯이 거슬려요</summary><div>
-    <p>위젯을 오른쪽 클릭해 <b>위젯 투명도</b>를 낮추거나 <b>위젯 끄기</b>를 고르세요. 투명해도 마우스를 올리면 또렷해져요.</p></div></details>
-  <details><summary>알림 소리를 끄고 싶어요</summary><div>
-    <p>위젯을 오른쪽 클릭하고 <b>설정</b>을 누르세요. '알림 소리'에서 <b>끄기</b>를 고르고 <b>[적용]</b>을 누르면 돼요. 알림은 소리 없이 그대로 떠요.</p></div></details>
-  <details><summary>단축키로 쓰고 싶어요</summary><div>
+  <h2>도움말</h2>
+  <details id="warn" open><summary>"Windows의 PC 보호" 창이 뜰 때</summary><div>
+    <p>개인이 만든 앱이라 서명이 없어서 뜰 수 있습니다. 받은 파일이 맞는지 확인한 뒤 <b>추가 정보</b>를 누르고 <b>실행</b>을 누르세요.</p>
+    <p>실행 단추가 없고 바로 막힌다면 Windows 11의 '스마트 앱 컨트롤' 때문일 수 있습니다. 이 앱만 허용할 수는 없고, 끄면 PC 전체의 보호가 약해집니다. 끄기 전에 먼저 <a href="mailto:dongmin09.ku@gmail.com">dongmin09.ku@gmail.com</a>으로 연락하세요.</p></div></details>
+  <details id="where"><summary>압축 풀 위치</summary><div>
+    <p>탐색기 주소창에 <kbd>%USERPROFILE%</kbd>를 넣고 <kbd>Enter</kbd>를 누르면 <b>C:\Users\내 이름</b>이 열립니다. 아래 세 곳은 피하세요.</p>
+    <ul><li><b>zip 안</b>: 압축을 풀지 않고 바로 켜면 제대로 작동하지 않을 수 있습니다.</li><li><b>다운로드 폴더</b>: 정리하다가 앱까지 지우기 쉽습니다.</li><li><b>AppData\Local\TimeFlask</b>: 기록이 저장되는 폴더입니다. 지우면 기록이 사라집니다.</li></ul></div></details>
+  <details><summary>플라스크가 안 보일 때</summary><div>
+    <p>화면 오른쪽 아래의 작은 플라스크를 찾아보세요. 없으면 작업 표시줄 오른쪽의 <b>^</b>를 눌러 플라스크 아이콘을 찾으세요. 그 아이콘을 오른쪽 클릭하면 위젯을 켤 수 있습니다. 전체 화면 앱을 쓰는 동안은 숨어 있습니다.</p></div></details>
+  <details><summary>위젯 흐리게 하기, 끄기</summary><div>
+    <p>위젯을 오른쪽 클릭해 <b>위젯 투명도</b>를 낮추거나 <b>위젯 끄기</b>를 고르세요. 투명해도 마우스를 올리면 또렷해집니다.</p></div></details>
+  <details><summary>알림 소리 끄기</summary><div>
+    <p>위젯을 오른쪽 클릭하고 <b>설정</b>을 누르세요. '알림 소리'에서 <b>끄기</b>를 고르고 <b>[적용]</b>을 누르세요. 알림은 소리 없이 그대로 뜹니다.</p></div></details>
+  <details><summary>단축키</summary><div>
     <table>
       <tr><td>작업과 휴식 바꾸기</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd></td></tr>
       <tr><td>작업 시작, 작업 종료</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Enter</kbd></td></tr>
@@ -244,19 +244,19 @@ footer p{margin:0}
       <tr><td>질문에 [작업이었음]</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd></td></tr>
       <tr><td>알림 닫기</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Backspace</kbd></td></tr>
     </table></div></details>
-  <details><summary>기준 시간이나 화면을 바꾸고 싶어요</summary><div>
-    <p>위젯을 오른쪽 클릭하고 <b>설정</b>을 누르세요. 값을 고른 뒤 <b>[적용]</b>을 눌러야 바뀌어요. 지난 기록은 그대로예요.</p></div></details>
-  <details><summary>앱을 끄고 싶어요</summary><div>
-    <p>위젯이나 작업 표시줄의 플라스크를 오른쪽 클릭하고 <b>종료</b>를 누르세요. PC를 켤 때 저절로 켜지는 것은 설정의 '기록과 앱'에서 바꿀 수 있어요.</p></div></details>
-  <details><summary>새 버전을 받았어요</summary><div>
-    <ol><li>앱을 <b>종료</b>해요.</li><li>옛 TimeFlask 폴더를 지워요. 덮어쓰지 않아요.</li><li>같은 자리에 새 zip을 풀고 켜요.</li><li>설정의 '기록과 앱'에서 버전이 바뀌었는지 확인해요.</li></ol>
-    <p style="margin-top:12px">기록과 설정은 다른 곳에 있어서 그대로 남아요. <b>AppData\Local\TimeFlask</b>는 기록이 있는 폴더라 지우면 안 돼요.</p></div></details>
+  <details><summary>기준 시간, 화면 바꾸기</summary><div>
+    <p>위젯을 오른쪽 클릭하고 <b>설정</b>을 누르세요. 값을 고른 뒤 <b>[적용]</b>을 눌러야 바뀝니다. 지난 기록은 그대로입니다.</p></div></details>
+  <details><summary>앱 종료, 자동 실행</summary><div>
+    <p>위젯이나 작업 표시줄의 플라스크를 오른쪽 클릭하고 <b>종료</b>를 누르세요. PC를 켤 때 저절로 켜지는 것은 설정의 '기록과 앱'에서 바꿀 수 있습니다. 저절로 켜질 때는 플라스크만 뜹니다.</p></div></details>
+  <details><summary>새 버전으로 바꾸기</summary><div>
+    <ol><li>앱을 <b>종료</b>하세요.</li><li>옛 TimeFlask 폴더를 지우세요. 덮어쓰면 안 됩니다.</li><li>같은 자리에 새 zip을 풀고 켜세요.</li><li>설정의 '기록과 앱'에서 버전이 바뀌었는지 확인하세요.</li></ol>
+    <p style="margin-top:12px">기록과 설정은 다른 곳에 있어서 그대로 남습니다. <b>AppData\Local\TimeFlask</b>는 기록이 있는 폴더라 지우면 안 됩니다.</p></div></details>
   <details lang="en"><summary>Open source licenses</summary><div>
     <p>The interface is built with Qt and PySide6, used under the GNU LGPL v3. License texts for these and other open source components are in the <b>licenses</b> folder inside the TimeFlask folder. The source code for Qt and PySide6 is in the same shared Drive folder as this app.</p></div></details>
 </section>
 
 <footer><p><b>Time Flask</b> v0.1.0 베타<br>Windows 10 · 11용</p>
-  <div><p><b>피드백을 보내주세요</b><br>불편한 점, 바라는 점 모두 좋아요.</p><p class="mail"><a id="mail" href="mailto:dongmin09.ku@gmail.com">dongmin09.ku@gmail.com</a><button type="button" id="copy">주소 복사</button></p></div></footer>
+  <div><p><b>피드백</b><br>불편한 점, 바라는 점 모두 좋습니다.</p><p class="mail"><a id="mail" href="mailto:dongmin09.ku@gmail.com">dongmin09.ku@gmail.com</a><button type="button" id="copy">주소 복사</button></p></div></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <clipPath id="lc"><circle cx="50" cy="50" r="31"/></clipPath>
@@ -304,8 +304,8 @@ for(const e of document.querySelectorAll('[data-d]')){const [l,t]=e.dataset.d.sp
 const min=document.getElementById('min'),modes=[...document.querySelectorAll('[data-m]')],kept={work:70,rest:10};
 let mode='work';
 const say={
-  work:m=>m<60?'색이 바닥부터 차올라요':m<90?'곧 쉴 시간이에요':m<100?'알림이 떠요. 잠깐 쉬어 볼까요?':m<140?'모서리가 하나씩 늘어요':'별이 됐어요. 한 번 더 알려요',
-  rest:m=>m<15?'파랑이 바닥부터 차올라요':m<18?'충분히 쉬었어요':m<30?'모서리가 하나씩 늘어요':m<60?'별이 됐어요. 다시 시작할지 물어요':'휴식은 60분까지만 기록해요'
+  work:m=>m<60?'우리의 작업이 바닥부터 차오릅니다':m<90?'곧 쉴 시간입니다':m<100?'알림이 뜹니다. 잠깐 쉴 때입니다':m<140?'모서리가 하나씩 늘어납니다':'별이 됐습니다. 한 번 더 알립니다',
+  rest:m=>m<15?'우리의 휴식이 바닥부터 차오릅니다':m<18?'충분히 쉬었습니다':m<30?'모서리가 하나씩 늘어납니다':m<60?'별이 됐습니다. 다시 시작할지 묻습니다':'휴식은 60분까지만 기록합니다'
 };
 const show=()=>{
   const m=kept[mode]=+min.value,idle=mode==='rest'&&m>=60;
@@ -320,9 +320,10 @@ for(const b of modes)b.addEventListener('click',()=>{
   min.setAttribute('aria-label',mode==='work'?'작업한 시간(분)':'쉰 시간(분)');
   show();
 });
+for(const a of document.querySelectorAll('.more a'))a.addEventListener('click',()=>{document.querySelector(a.hash).open=true});
 document.getElementById('copy').addEventListener('click',async e=>{
   const a=document.getElementById('mail'),b=e.currentTarget;
-  try{await navigator.clipboard.writeText(a.textContent);b.textContent='복사했어요'}
+  try{await navigator.clipboard.writeText(a.textContent);b.textContent='복사했습니다'}
   catch{getSelection().selectAllChildren(a);b.textContent='Ctrl+C를 누르세요'}
 });
 min.addEventListener('input',show);show();
