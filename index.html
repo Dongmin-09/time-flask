@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Flask 안내 (Windows)</title>
+<meta name="description" content="의욕이 아니라 규칙으로 일하고 쉬는 앱이에요.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Time Flask">
+<meta property="og:description" content="의욕이 아니라 규칙으로 일하고 쉬는 앱이에요. Windows용 베타 테스트 중.">
+<meta property="og:url" content="https://dongmin-09.github.io/time-flask/">
+<style>
+:root{color-scheme:light;--ink:#1E3038;--sky:#3D9FDC;--pale:#E3F1FA;--line:#D3DEE4;--soft:#4C6069;--work:#34C759;--rest:#0088FF;--idle:#8A8A8A;--card:#F9F9F9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:55px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Segoe UI Variable","Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+section,header,footer,nav{padding-inline:max(5vw,calc((100vw - 1160px)/2),18px)}
+section{padding-block:clamp(56px,8vw,104px)}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.12;letter-spacing:-.03em;margin:0 0 20px;font-weight:800}
+h2{font-size:clamp(28px,3.8vw,44px);line-height:1.2;letter-spacing:-.025em;margin:0 0 16px;font-weight:800}
+h3{font-size:20px;line-height:1.35;margin:0 0 6px}
+p{margin:0 0 12px;max-width:38em}
+a{color:inherit}
+kbd{font:600 14px/1 inherit;font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 7px;background:#fff;white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;align-items:center;gap:24px;height:56px;font-size:15px;border-bottom:1px solid var(--line)}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+nav .home{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:17px;font-weight:700}
+header{background:var(--sky);padding-block:clamp(40px,6vw,80px);display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+header p{font-size:clamp(18px,1.8vw,21px)}
+.go{display:inline-block;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:13px 26px}
+.ver{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700;margin-bottom:18px}
+header .beta{font-size:16px;font-weight:700}
+.mode{display:inline-flex;border:2px solid var(--ink);border-radius:99px;padding:3px;margin-bottom:14px}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:99px;cursor:pointer}
+.mode button{min-height:40px;padding:4px 24px;font-weight:700}
+.mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+.where{margin-top:36px;border-top:3px solid var(--ink);padding-top:22px}
+.where p{max-width:none}.where ul{margin:0;padding-left:1.3em}.where li{margin:6px 0}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px!important}
+.mail button{border:1px solid #fff;padding:6px 16px;font-size:15px}
+footer :focus-visible,.dark :focus-visible{outline-color:#fff}
+.try{text-align:center}
+.try svg{width:min(100%,380px);height:auto;display:block;margin:0 auto}
+.try output{display:block;font-size:30px;font-weight:800;line-height:1.2;margin-top:4px}
+.try span{display:block;min-height:1.6em}
+input[type=range]{width:min(100%,380px);height:44px;accent-color:var(--ink);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px);align-items:center}
+.pale{background:var(--pale)}
+.dark{background:var(--ink);color:#fff}
+ol.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.pic{height:250px;background:var(--pale);border-radius:22px;display:grid;place-items:center;margin-bottom:18px;overflow:hidden;position:relative}
+.panel{width:216px;background:var(--card);border:1px solid #E1E2E3;border-radius:18px;padding:14px;font-size:13px;line-height:1.3;color:#000;text-align:center}
+.panel svg{width:76px;display:block;margin:4px auto 10px}
+.panel .top{display:flex;justify-content:space-between;color:#5F6368}
+.panel .top b{color:#000}
+.panel .n{font-size:30px;font-weight:700}
+.row{display:flex;gap:7px}
+.b{flex:1;border-radius:99px;background:#E6E8EA;padding:6px 10px;color:#000;font-size:13px;line-height:1.3;text-align:center;white-space:nowrap}
+.b.p{background:#0068D9;color:#fff}
+.bar{position:absolute;inset:auto 0 0;height:34px;background:#fff;border-top:1px solid var(--line)}
+.widget{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid #E1E2E3;border-radius:99px;padding:6px 14px 6px 8px;font-weight:700;font-size:17px;color:#000}
+.widget span{display:flex}.widget svg{width:28px}.pic .widget{position:absolute;right:24px;bottom:50px}.meet{min-height:172px;margin-bottom:18px;border:1px solid #45565e;border-radius:18px;display:grid;place-items:center}
+.files{width:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.3}
+.files div{display:flex;align-items:center;gap:9px;padding:7px 0}
+.files i{width:22px;height:17px;border-radius:3px;background:#F2C14E;flex:none}
+.files svg{width:22px;flex:none}
+dl.time{margin:36px 0 0;border-top:3px solid var(--ink)}
+dl.time div{display:grid;grid-template-columns:minmax(150px,.7fr) 88px 2fr;gap:12px 28px;align-items:center;padding:16px 0;border-bottom:1px solid #B9D3E3}
+dl.time dt{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+dl.time svg{width:72px;display:block}
+dd{margin:0}
+dd b{display:block;font-size:19px}
+.asks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,36px);margin-top:36px}
+.alert{background:var(--card);color:#000;border-radius:18px;padding:16px;font-size:14px;line-height:1.45;display:grid;grid-template-columns:36px 1fr;gap:4px 12px;min-height:172px;align-content:start;margin-bottom:18px}
+.alert>span{grid-row:1/3}.alert svg{width:36px}
+.alert strong{font-size:15px}
+.alert p{grid-column:2;margin:0;color:#4d5358}
+.alert .row{grid-column:1/-1;margin-top:10px;align-self:end}
+.asks ul{margin:0;padding:0;list-style:none}
+.asks li{padding:8px 0;border-top:1px solid #45565e}
+.day{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(16px,3vw,36px);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px)}
+.day>div:first-child{text-align:center;font-size:14px}
+.day>div:first-child b{display:block;font-size:18px}
+.day svg{width:100%;max-width:190px;display:block;margin:10px auto 0}
+.h{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.h>div{position:relative;height:18px;background:#E8EAEC;border-radius:7px;overflow:hidden}
+.h i{position:absolute;inset-block:0;border-radius:5px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.priv ul{margin:0;padding:0;list-style:none;border-top:3px solid var(--ink)}
+.priv li{padding:14px 0;border-bottom:1px solid #1E303855}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:19px;font-weight:700;padding:18px 0}
+details>div{padding:0 0 22px}
+details ol,details ul{margin:0;padding-left:1.3em}
+details li{margin:6px 0}
+table{border-collapse:collapse;width:100%}
+td{padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+footer{background:var(--ink);color:#fff;padding-block:44px;display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap}
+footer p{margin:0}
+@media(max-width:860px){header,.two{grid-template-columns:1fr}ol.steps,.asks{grid-template-columns:1fr}.alert,.meet{min-height:0}.meet{padding:28px}nav{gap:16px}.try svg{max-width:260px}}
+@media(max-width:560px){nav a:not(.k){display:none}dl.time div{grid-template-columns:1fr 60px}dl.time svg{width:56px}dl.time dd:last-child{grid-column:1/-1}.day{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.go,input,.mode,#copy{display:none}section,header{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="k home" href="#top" aria-label="Time Flask, 맨 위로"><svg viewBox="0 0 100 100" width="28" aria-hidden="true"><use href="#logo"/></svg>Time Flask</a>
+  <a class="k" href="#start">시작하기</a><a class="k" href="#rules">규칙</a><a href="#day">기록</a><a href="#help">도움말</a>
+</nav>
+
+<header>
+  <div>
+    <span class="ver">Windows용 v0.1.0 베타</span>
+    <h1>플라스크가 차면,<br>쉴 시간이에요</h1>
+    <p>일하는 동안 작은 플라스크가 차올라요. 90분이 되면 쉬라고 알려주고, 오래 쉬면 돌아올 때를 알려줘요.</p>
+    <p>의욕이 아니라 규칙으로 일하고 쉬는 앱이에요.</p>
+    <p class="beta">지금은 베타 테스트 중이라 초대받은 분만 써 볼 수 있어요.</p>
+    <a class="go" href="#start">처음 켜는 법 보기</a>
+  </div>
+  <div class="try">
+    <div class="mode" role="group" aria-label="보여 줄 상태"><button type="button" data-m="work" aria-pressed="true">작업</button><button type="button" data-m="rest" aria-pressed="false">휴식</button></div>
+    <div id="big"></div>
+    <output id="now" for="min"></output>
+    <span id="say"></span>
+    <input id="min" type="range" min="0" max="150" value="70" aria-label="작업한 시간(분)">
+    <span>막대를 움직여 보세요</span>
+  </div>
+</header>
+
+<section id="start">
+  <h2>세 가지만 하면 돼요</h2>
+  <p>첫날은 [작업 시작]과 [휴식]만 눌러 보세요. 나머지는 천천히 봐도 괜찮아요.</p>
+  <ol class="steps">
+    <li>
+      <div class="pic"><div class="files"><div><i></i>TimeFlask</div><div><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#logo"/></svg><b>TimeFlask.exe</b></div></div></div>
+      <h3>압축을 풀고 켜요</h3>
+      <p>zip의 압축을 풀고, 나온 <b>TimeFlask</b> 폴더를 <b>C:\Users\내 이름</b> 안으로 옮겨요. 그다음 폴더 안의 <b>TimeFlask</b>를 두 번 눌러요.</p>
+      <p>파란 경고 창이 뜨면 <a href="#warn">여기</a>를 보세요.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="widget"><span data-f="work,35"></span>35</div><div class="bar"></div></div>
+      <h3>작은 플라스크를 눌러요</h3>
+      <p>화면 오른쪽 아래에 떠 있어요. 큰 창은 열리지 않아요. 끌어서 원하는 곳에 두면 그 자리를 기억해요.</p>
+      <p>처음 켤 때는 Windows를 켤 때 함께 켤지 묻는 창도 떠요. 매일 쓰려면 <b>[켜기]</b>를 누르세요.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="panel"><div class="top"><b>작업</b>10:00부터</div><div class="n">55<small style="font-size:14px;font-weight:400">분</small></div><span data-f="work,55"></span><div class="row"><span class="b p">휴식</span><span class="b">작업 종료</span></div></div></div>
+      <h3>일할 때, 쉴 때 눌러요</h3>
+      <p>일을 시작하면 <b>[작업 시작]</b>, 쉴 때 <b>[휴식]</b>, 하루가 끝나면 <b>[하루 종료]</b>를 눌러요.</p>
+    </li>
+  </ol>
+  <div class="where">
+    <h3>어디에 풀면 되나요?</h3>
+    <p>탐색기 주소창에 <kbd>%USERPROFILE%</kbd>를 넣고 <kbd>Enter</kbd>를 누르면 <b>C:\Users\내 이름</b>이 열려요. 아래 세 곳은 피하세요.</p>
+    <ul><li><b>zip 안</b>: 압축을 풀지 않고 바로 켜면 제대로 작동하지 않을 수 있어요.</li><li><b>다운로드 폴더</b>: 정리하다가 앱까지 지우기 쉬워요.</li><li><b>AppData\Local\TimeFlask</b>: 기록이 저장되는 폴더예요. 지우면 기록이 사라져요.</li></ul>
+  </div>
+</section>
+
+<section id="rules" class="pale">
+  <h2>시간은 앱이 챙겨요</h2>
+  <p>알림은 권하기만 해요. 닫으면 하던 일을 그대로 이어 가요.</p>
+  <dl class="time">
+    <div><dt>90분</dt><dd data-f="work,90"></dd><dd><b>작업, 쉴 때를 알려요</b>계속하면 플라스크에 모서리가 하나씩 생기고, 140분에 한 번 더 알려요.</dd></div>
+    <div><dt>15분</dt><dd data-f="rest,15"></dd><dd><b>휴식, 충분히 쉬었어요</b>더 쉬어도 좋아요. 30분에 다시 시작할지 물어요.</dd></div>
+    <div><dt>60분</dt><dd data-f="idle,0"></dd><dd><b>휴식이 끝나고 대기로 바뀌어요</b>60분까지만 휴식으로 기록해요.</dd></div>
+    <div><dt>8시간</dt><dd data-d="1,0"></dd><dd><b>오늘 작업, 마무리를 권해요</b>[하루 종료]를 누르면 오늘 기록을 정산해요. 잊어도 자정이 지나면 앱이 정리해요.</dd></div>
+  </dl>
+  <p class="note">90분, 15분, 8시간은 설정에서 바꿀 수 있어요.</p>
+</section>
+
+<section class="dark">
+  <h2>버튼을 잊어도 물어봐요</h2>
+  <p>알림은 10초 뒤 사라지지만, 5분 동안은 플라스크를 눌러 답할 수 있어요.</p>
+  <div class="asks">
+    <div>
+      <div class="alert"><span data-f="idle,0"></span><strong>작업 중 14:10부터 12분 자리를 비웠어요</strong><p>작업은 14:10에 멈췄어요. 어떻게 기록할까요?</p><div class="row"><span class="b p">휴식으로</span><span class="b">작업이었음</span></div></div>
+      <h3>자리를 비웠다 돌아왔을 때</h3>
+      <ul><li>작업 중 5분 넘게 입력이 없으면 물어요.</li><li>답하지 않으면 그 시간은 대기로 남아요.</li></ul>
+    </div>
+    <div>
+      <div class="alert"><span data-f="idle,0"></span><strong>작업 시작할까요?</strong><p>09:20부터 입력이 이어지고 있어요.</p><div class="row"><span class="b p">시작</span><span class="b">아니요</span></div></div>
+      <h3>[작업 시작]을 잊었을 때</h3>
+      <ul><li>입력이 5분 이어지면 물어요.</li><li>[시작]을 누르면 입력을 시작한 때부터 기록해요.</li></ul>
+    </div>
+    <div>
+      <div class="meet"><div class="widget"><span data-f="work,48"></span>48</div></div>
+      <h3>말만 하는 회의일 때</h3>
+      <ul><li>카메라나 마이크를 쓰는 동안은 묻지 않고 작업을 이어 가요.</li><li>쓰이는지만 보고, 소리와 화면은 읽지 않아요.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="day">
+  <div class="two">
+    <div>
+      <h2>하루가 한눈에 보여요</h2>
+      <p>패널의 <b>[기록 보기]</b>를 누르면 오늘 언제 일하고 쉬었는지 볼 수 있어요. 한 줄이 한 시간이에요.</p>
+      <p>한 번에 오래 일할수록 초록에서 노랑, 빨강으로 바뀌어요. 하루 플라스크는 8시간이면 가득 차고, 넘기면 모서리가 생겨요.</p>
+      <p>주간과 월간으로도 볼 수 있어요.</p>
+    </div>
+    <div>
+      <div class="day">
+        <div><b>작업 7시간 10분</b>휴식 50분<span data-d=".8,.67"></span></div>
+        <div id="tubes" role="img" aria-label="예시 하루의 시간표: 09시부터 18시까지 작업 다섯 번, 휴식 세 번, 점심 대기 한 번"></div>
+      </div>
+      <div class="key"><span><i style="background:var(--work)"></i>작업</span><span><i style="background:var(--rest)"></i>휴식</span><span><i style="background:#9A9AA2"></i>대기</span><span>예시 기록</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="priv" style="background:var(--sky)">
+  <div class="two">
+    <h2>기록은 내 PC에만 있어요</h2>
+    <ul>
+      <li>앱이 기록을 인터넷으로 보내지 않아요.</li>
+      <li>무엇을 입력했는지는 읽지 않아요. 마지막으로 입력한 때만 봐요.</li>
+      <li>기록 파일은 설정의 [기록 내보내기]로 직접 만들 때만 생겨요. 보낼지는 스스로 정해요.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="help">
+  <h2>막히면 여기를 보세요</h2>
+  <details id="warn" open><summary>"Windows의 PC 보호" 창이 떠요</summary><div>
+    <p>개인이 만든 앱이라 서명이 없어서 뜰 수 있어요. 받은 파일이 맞는지 확인한 뒤 <b>추가 정보</b>를 누르고 <b>실행</b>을 누르세요.</p>
+    <p>실행 단추가 없고 바로 막힌다면 Windows 11의 '스마트 앱 컨트롤' 때문일 수 있어요. 이 앱만 허용할 수는 없고, 끄면 PC 전체의 보호가 약해져요. 끄기 전에 먼저 <a href="mailto:dongmin09.ku@gmail.com">dongmin09.ku@gmail.com</a>으로 연락해주세요.</p></div></details>
+  <details><summary>켰는데 아무것도 안 보여요</summary><div>
+    <p>화면 오른쪽 아래의 작은 플라스크를 찾아보세요. 없으면 작업 표시줄 오른쪽의 <b>^</b>를 눌러 플라스크 아이콘을 찾으세요. 그 아이콘을 오른쪽 클릭하면 위젯을 켤 수 있어요. 전체 화면 앱을 쓰는 동안은 숨어 있어요.</p></div></details>
+  <details><summary>위젯이 거슬려요</summary><div>
+    <p>위젯을 오른쪽 클릭해 <b>위젯 투명도</b>를 낮추거나 <b>위젯 끄기</b>를 고르세요. 투명해도 마우스를 올리면 또렷해져요.</p></div></details>
+  <details><summary>단축키로 쓰고 싶어요</summary><div>
+    <table>
+      <tr><td>작업과 휴식 바꾸기</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd></td></tr>
+      <tr><td>작업 시작, 작업 종료</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Enter</kbd></td></tr>
+      <tr><td>질문에 [휴식으로], [시작]</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd></td></tr>
+      <tr><td>질문에 [작업이었음]</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>Space</kbd></td></tr>
+      <tr><td>알림 닫기</td><td><kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Backspace</kbd></td></tr>
+    </table></div></details>
+  <details><summary>기준 시간이나 화면을 바꾸고 싶어요</summary><div>
+    <p>위젯을 오른쪽 클릭하고 <b>설정</b>을 누르세요. 값을 고른 뒤 <b>[적용]</b>을 눌러야 바뀌어요. 지난 기록은 그대로예요.</p></div></details>
+  <details><summary>앱을 끄고 싶어요</summary><div>
+    <p>위젯이나 작업 표시줄의 플라스크를 오른쪽 클릭하고 <b>종료</b>를 누르세요. PC를 켤 때 저절로 켜지는 것은 설정의 '기록과 앱'에서 바꿀 수 있어요.</p></div></details>
+  <details><summary>새 버전을 받았어요</summary><div>
+    <ol><li>앱을 <b>종료</b>해요.</li><li>옛 TimeFlask 폴더를 지워요. 덮어쓰지 않아요.</li><li>같은 자리에 새 zip을 풀고 켜요.</li><li>설정의 '기록과 앱'에서 버전이 바뀌었는지 확인해요.</li></ol>
+    <p style="margin-top:12px">기록과 설정은 다른 곳에 있어서 그대로 남아요. <b>AppData\Local\TimeFlask</b>는 기록이 있는 폴더라 지우면 안 돼요.</p></div></details>
+  <details lang="en"><summary>Open source licenses</summary><div>
+    <p>The interface is built with Qt and PySide6, used under the GNU LGPL v3. License texts for these and other open source components are in the <b>licenses</b> folder inside the TimeFlask folder. The source code for Qt and PySide6 is in the same shared Drive folder as this app.</p></div></details>
+</section>
+
+<footer><p><b>Time Flask</b> v0.1.0 베타<br>Windows 10 · 11용</p>
+  <div><p><b>피드백을 보내주세요</b><br>불편한 점, 바라는 점 모두 좋아요.</p><p class="mail"><a id="mail" href="mailto:dongmin09.ku@gmail.com">dongmin09.ku@gmail.com</a><button type="button" id="copy">주소 복사</button></p></div></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <clipPath id="lc"><circle cx="50" cy="50" r="31"/></clipPath>
+  <g id="logo"><rect x="3" y="3" width="94" height="94" rx="22" fill="#fff" stroke="#D5D9DB"/><g clip-path="url(#lc)"><rect x="5" y="5" width="90" height="90" fill="#EFE6D6"/><path d="M10 52C24 44 36 44 50 51S76 58 90 50V90H10Z" fill="#3D9FDC"/><g fill="#FFFBEF"><circle cx="42" cy="66" r="4.5"/><circle cx="58" cy="73" r="3"/><circle cx="55" cy="60" r="2.2"/></g></g><circle cx="50" cy="50" r="33.5" fill="none" stroke="#1E3038" stroke-width="6"/></g>
+</defs></svg>
+
+<script>
+{
+// 앱의 플라스크와 같은 계산: time_flask/core/flask.py · ui/flask.py (밝은 화면 색)
+const C={work0:'#D4F5D9',work_pale:'#89E497',work1:'#34C759',work_deep:'#1A852A',work_lime:'#94CD21',work2:'#FFCC00',work3:'#FF383C',work4:'#A6261F',rest0:'#CCE4FF',rest:'#0088FF',rest_deep:'#004FA6',idle:'#8A8A8A',line:'#262626'};
+const R=[.38,.33,.316,.302,.288,.274],A=[[],[330],[210,330],[90,210,330],[45,135,225,315],[18,90,162,234,306]],TIP=.48,TR=.05;
+const rad=d=>d*Math.PI/180,pt=(a,d,x=.5,y=.5)=>[x+d*Math.cos(rad(a)),y-d*Math.sin(rad(a))],f=p=>p.map(v=>(v*100).toFixed(2)).join(' ');
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+function outline(n){
+  const r=R[n];
+  if(!n)return `M${f([.5-r,.5])}A${r*100} ${r*100} 0 1 1 ${f([.5+r,.5])}A${r*100} ${r*100} 0 1 1 ${f([.5-r,.5])}Z`;
+  const half=Math.acos(r/TIP)*180/Math.PI;let d='';
+  A[n].forEach((a,i)=>{
+    const c=pt(a,TIP*(1-TR/r)),next=i+1<n?A[n][i+1]:A[n][0]+360,gap=next-a-2*half;
+    d+=`${i?'L':'M'}${f(pt(a-half,TR,...c))}A${TR*100} ${TR*100} 0 0 0 ${f(pt(a+half,TR,...c))}`;
+    if(gap>=0)d+=`L${f(pt(a+half,r))}A${r*100} ${r*100} 0 ${gap>180?1:0} 0 ${f(pt(next-half,r))}`;
+    else d+=`L${f(pt((a+next)/2,r/Math.cos(rad(gap/2))))}`;
+  });
+  return d+'Z';
+}
+let id=0;
+function draw(n,base,rise,level,bubbles,w){
+  const r=R[n],k='f'+id++,d=outline(n),h=2*r*level*100;
+  const b=bubbles?[[-.22,.4,.45],[.3,.05,.3]].map(([x,y,z])=>`<circle cx="${50+x*r*100}" cy="${50+y*r*100}" r="${z*r*50}" fill="${C.line}"/>`).join(''):'';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${k}"><path d="${d}"/></clipPath><path d="${d}" fill="${base}"/>${rise?`<rect clip-path="url(#${k})" x="0" width="100" y="${level>=1?0:50+r*100-h}" height="100" fill="${rise}"/>`:''}${b}<path d="${d}" fill="none" stroke="${C.line}" stroke-width="${w}" stroke-linejoin="round"/></svg>`;
+}
+function flask(state,m,w=6){
+  if(state==='idle')return draw(0,C.idle,null,0,false,w);
+  const full=state==='work'?90:15,every=state==='work'?10:3;
+  const s=state==='work'?[[0,'work0'],[30,'work_pale'],[60,'work1'],[90,'work_deep'],[100,'work_lime'],[110,'work2'],[120,'work3'],[140,'work4']]:[[0,'rest0'],[15,'rest'],[30,'rest_deep']];
+  let i=0;while(i+1<s.length&&s[i+1][0]<=m)i++;
+  const n=Math.min(5,Math.max(0,Math.floor((m-full)/every))),a=C[s[i][1]],rest=state==='rest';
+  if(i+1===s.length)return draw(n,a,null,0,rest,w);
+  const t=(m-s[i][0])/(s[i+1][0]-s[i][0]),b=C[s[i+1][1]];
+  return s[i+1][0]<=full?draw(n,a,b,t,rest,w):draw(n,mix(a,b,t),null,0,rest,w);
+}
+for(const e of document.querySelectorAll('[data-f]')){const [s,m]=e.dataset.f.split(',');e.innerHTML=flask(s,+m,8)}
+for(const e of document.querySelectorAll('[data-d]')){const [l,t]=e.dataset.d.split(',').map(Number);e.innerHTML=draw(0,'#ffffff',mix(C.work_deep,C.work2,t),l,false,5)}
+
+const min=document.getElementById('min'),modes=[...document.querySelectorAll('[data-m]')],kept={work:70,rest:10};
+let mode='work';
+const say={
+  work:m=>m<60?'색이 바닥부터 차올라요':m<90?'곧 쉴 시간이에요':m<100?'알림이 떠요. 잠깐 쉬어 볼까요?':m<140?'모서리가 하나씩 늘어요':'별이 됐어요. 한 번 더 알려요',
+  rest:m=>m<15?'파랑이 바닥부터 차올라요':m<18?'충분히 쉬었어요':m<30?'모서리가 하나씩 늘어요':m<60?'별이 됐어요. 다시 시작할지 물어요':'휴식은 60분까지만 기록해요'
+};
+const show=()=>{
+  const m=kept[mode]=+min.value,idle=mode==='rest'&&m>=60;
+  document.getElementById('big').innerHTML=flask(idle?'idle':mode,m,5);
+  document.getElementById('now').textContent=idle?'대기로 바뀜':`${mode==='work'?'작업':'휴식'} ${m}분`;
+  document.getElementById('say').textContent=say[mode](m);
+};
+for(const b of modes)b.addEventListener('click',()=>{
+  mode=b.dataset.m;
+  for(const o of modes)o.setAttribute('aria-pressed',o===b);
+  min.max=mode==='work'?150:70;min.value=kept[mode];
+  min.setAttribute('aria-label',mode==='work'?'작업한 시간(분)':'쉰 시간(분)');
+  show();
+});
+document.getElementById('copy').addEventListener('click',async e=>{
+  const a=document.getElementById('mail'),b=e.currentTarget;
+  try{await navigator.clipboard.writeText(a.textContent);b.textContent='복사했어요'}
+  catch{getSelection().selectAllChildren(a);b.textContent='Ctrl+C를 누르세요'}
+});
+min.addEventListener('input',show);show();
+
+// 예시 하루: [종류, 시작 분, 끝 분] (0시부터)
+const day=[['w',540,630],['r',630,645],['w',645,720],['i',720,780],['w',780,890],['r',890,910],['w',910,990],['r',990,1005],['w',1005,1080]];
+const stops=[[0,C.work1],[90,C.work1],[100,C.work_lime],[110,C.work2],[120,C.work3]];
+const at=m=>{let i=0;while(i+1<stops.length-1&&stops[i+1][0]<=m)i++;const [x,a]=stops[i],[y,b]=stops[i+1];return mix(a,b,Math.min(1,(m-x)/(y-x)))};
+let out='';
+for(let h=9;h<18;h++){
+  let bars='';
+  for(const [k,s,e] of day){
+    const a=Math.max(s,h*60),b=Math.min(e,h*60+60);if(a>=b)continue;
+    let bg=k==='r'?C.rest:'#9A9AA2';
+    if(k==='w'){const ms=[a-s,...[90,100,110].filter(x=>x>a-s&&x<b-s),b-s];bg=`linear-gradient(90deg,${ms.map(m=>`${at(m)} ${(m-a+s)/(b-a)*100}%`).join(',')})`}
+    bars+=`<i style="left:${(a-h*60)/.6}%;width:calc(${(b-a)/.6}% - 1px);background:${bg}"></i>`;
+  }
+  out+=`<div class="h">${String(h).padStart(2,'0')}<div>${bars}</div></div>`;
+}
+document.getElementById('tubes').innerHTML=out;
+
+const jump=()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS')e.open=true};
+addEventListener('hashchange',jump);jump();
+}
+</script>
+</body>
+</html>
